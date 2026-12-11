@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research on learning driver preferences under independent safety constraints.">
+  <title>Human-Autonomy Alignment</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="hero-video.js" defer></script>
+  <script src="slides.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Human-Autonomy Alignment</a>
+      <nav aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#problem">Problem</a>
+        <a href="#framework">Framework</a>
+        <a href="#people">People</a>
+      </nav>
+    </div>
+  </header>
+  <main id="overview">
+    <section class="hero" aria-labelledby="project-title">
+      <video id="hero-video" muted loop playsinline preload="metadata" aria-label="Self-driving research demo" controls>
+        <source src="videos/drive-vid-demo-1.mp4" type="video/mp4">
+        <a href="videos/drive-vid-demo-1.mp4">Open the demo video</a>
+      </video>
+      <div class="wrap hero-content">
+        <h1 id="project-title">Human-Autonomy Alignment</h1>
+        <p class="subtitle">A use case in self-driving</p>
+      </div>
+      <button class="hero-control" type="button" aria-controls="hero-video" hidden>Play video</button>
+    </section>
+
+    <div class="wrap context">
+      <section class="split" aria-labelledby="goal">
+        <div>
+          <h2 id="goal">What do we care about?</h2>
+          <p>We want supervised driving systems to learn driver preferences, recognize ambiguous feedback, and adapt within independent safety limits.</p>
+          <a class="text-link" href="background.html">Background <span aria-hidden="true">→</span></a>
+        </div>
+        <figure>
+          <img src="images/highway.jpg" alt="Overhead view of cars traveling in parallel highway lanes" width="1000" height="650" loading="lazy">
+        </figure>
+      </section>
+      <section class="split split-reverse" aria-labelledby="background">
+        <div>
+          <h2 id="background">Why do we care?</h2>
+          <p>“Pass the car ahead” leaves the gap, timing, and acceleration open. If the driver intervenes, they might be expressing a preference, reacting to a hazard, or misunderstanding what the vehicle is doing.</p>
+          <p>Supervised automation gives the driver a way to intervene. The vehicle still needs context to interpret that intervention and decide whether to adapt.</p>
+          <a class="text-link" href="related-works.html">Related Works <span aria-hidden="true">→</span></a>
+        </div>
+        <figure>
+          <img src="images/driver.jpg" alt="A driver’s hand on the steering wheel" width="1000" height="650" loading="lazy">
+        </figure>
+      </section>
+    </div>
+
+    <section class="problem" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title">Problem formulation</h2>
+        <p class="problem-lead"><strong>Given:</strong> A driving scene, an underspecified request, and possible driver intervention.</p>
+        <p class="problem-lead"><strong>Goal:</strong> Choose a safe maneuver that matches the driver’s preferences.</p>
+        <dl class="problem-grid">
+          <div><dt>Observe</dt><dd>The driving scene, candidate trajectories, the driver’s instruction, and any takeover.</dd></div>
+          <div><dt>Learn</dt><dd>The driver’s preferences and driving style from their feedback.</dd></div>
+          <div><dt>Decide</dt><dd>Which safety-feasible trajectory to execute, whether to update the preference model, and when to ask for clarification.</dd></div>
+        </dl>
+        <p class="constraint">Safety constraints apply independently of the learned driver preferences.</p>
+      </div>
+    </section>
+
+    <div class="wrap framework" id="framework">
+      <div class="action-grid">
+        <section class="action-card" aria-labelledby="method-title">
+          <h2 id="method-title">Proposed method</h2>
+          <p>A fixed driving model proposes maneuvers. An adaptive preference model ranks candidates that pass an independent safety filter.</p>
+          <a class="button" href="framework.html">Explore framework <span aria-hidden="true">→</span></a>
+        </section>
+        <section class="action-card" aria-labelledby="demo-title">
+          <h2 id="demo-title">Interactive demo</h2>
+          <p>Explore how the same driver intervention could lead to different responses depending on why it happened.</p>
+          <a class="button secondary" href="interactive-demo.html">Open interactive demo <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+
+      <div class="deck" aria-label="Study plan and hypotheses">
+        <div class="deck-tabs" hidden>
+          <button type="button" id="evaluation-tab" aria-controls="evaluation">Evaluation Plan</button>
+          <button type="button" id="outcome-tab" aria-controls="outcome">Expected Outcome</button>
+        </div>
+        <section class="slide" id="evaluation" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">Evaluation plan</h2>
+          <div class="slide-grid">
+            <div><span class="icon" aria-hidden="true">◎</span><h3>Traffic simulation</h3><p>Use synthetic drivers with known preferences and labeled takeover causes. Compare maneuver regret, cause classification, question frequency, and safety violations across policies.</p></div>
+            <div><span class="icon" aria-hidden="true">✓</span><h3>Safety criteria</h3><p>Test safety constraints in nominal and adversarial passing scenarios. Advance to the human study after the simulation meets its safety criteria.</p></div>
+            <div><span class="icon" aria-hidden="true">◉</span><h3>Driving simulator</h3><p>Recruit human participants and compare the method with the two strongest simulation baselines. Measure workload and trust alongside driving performance.</p></div>
+          </div>
+        </section>
+        <section class="slide" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Expected outcome</h2>
+          <p class="slide-intro">Hypotheses to test in the evaluation.</p>
+          <div class="slide-grid">
+            <div><span class="icon" aria-hidden="true">◎</span><h3>Better preference alignment</h3><p>Over repeated drives, selected maneuvers better match driver preferences than the fixed default.</p></div>
+            <div><span class="icon" aria-hidden="true">?</span><h3>Fewer interruptions</h3><p>Uncertainty-guided clarification asks fewer questions than an always-ask policy.</p></div>
+            <div><span class="icon" aria-hidden="true">✓</span><h3>Safety adherence</h3><p>Executed maneuvers continue to satisfy the same safety constraints as driver preferences evolve.</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="people" id="people" aria-labelledby="people-title">
+      <div class="wrap">
+        <h2 id="people-title">People and contributions</h2>
+        <ul class="people-grid">
+          <li><img src="images/portrait-placeholder.svg" alt="" width="112" height="112"><h3>Arvind</h3><p>Background search and baseline integration</p></li>
+          <li><img src="images/portrait-placeholder.svg" alt="" width="112" height="112"><h3>Corey</h3><p>Literature review</p></li>
+          <li><img src="images/portrait-placeholder.svg" alt="" width="112" height="112"><h3>Samuel</h3><p>Evaluation design and metrics</p></li>
+          <li><img src="images/Vivian.avif" alt="" width="112" height="112"><h3><a href="https://shenghui-chen.com/">Vivian</a></h3><p>Interactive demo</p></li>
+          <li><img src="images/Yunhao_Yang_1.avif" alt="" width="112" height="112"><h3><a href="https://yunhaoyang234.github.io/">Yunhao</a></h3><p>Framework design and implementation</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><a href="#overview">Back to top ↑</a></footer>
+</body>
+</html>

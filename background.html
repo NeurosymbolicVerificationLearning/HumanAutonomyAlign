@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research background on supervised driving automation and ambiguous driver feedback.">
+  <title>Background | Human-Autonomy Alignment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html">Human-Autonomy Alignment</a>
+  </div></header>
+  <main class="wrap research-page research-wide">
+    <h1>Background</h1>
+    <p class="intro">Supervised driving automation gives drivers a way to intervene. The same action can mean different things depending on the situation.</p>
+
+    <section>
+      <h2>Where the driver fits</h2>
+      <div class="background-grid vehicle-grid">
+        <article>
+          <figure>
+            <img src="images/waymo.jpg" alt="A Waymo Jaguar I-Pace on a San Francisco street" width="1050" height="794">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Jaguar_I-Pace_autonomous_vehicle_by_Waymo.jpg">DestinationFearFan</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <h3>Waymo driverless rides</h3>
+          <p>Passengers have no driving or supervision role.</p>
+        </article>
+        <article>
+          <figure>
+            <img src="images/tesla-model-y.jpg" alt="A white Tesla Model Y parked on a street" width="1050" height="462">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:2025_Tesla_Model_Y_RWD_front.jpg">LuvsMG481</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <h3>Tesla Full Self-Driving (Supervised)</h3>
+          <p>The system can execute maneuvers while an attentive driver monitors the road and can intervene. The project studies this supervised setting.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>What the vehicle needs to interpret</h2>
+      <div class="background-grid scenario-grid">
+        <article>
+          <img src="images/scenario-pass.webp" alt="Illustration of one car preparing to pass another" width="480" height="480" loading="lazy">
+          <h3>“Pass the car ahead.”</h3>
+          <p>The request gives a goal and leaves the gap, timing, and acceleration open.</p>
+        </article>
+        <article>
+          <img src="images/scenario-brake.webp" alt="Illustration of a foot pressing a brake pedal" width="480" height="480" loading="lazy">
+          <h3>The driver brakes</h3>
+          <p>Braking could reflect a hazard, discomfort with the maneuver, or a misunderstanding of the vehicle’s plan.</p>
+        </article>
+        <article>
+          <img src="images/scenario-speed.webp" alt="Illustration of a car speedometer" width="480" height="480" loading="lazy">
+          <h3>The driver changes speed</h3>
+          <p>The new speed could reflect a lasting preference or a response to particular traffic conditions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Limits of relying on supervision</h2>
+      <p>The NTSB investigated two fatal 2024 crashes involving Ford BlueCruise and found that overreliance on hands-free partial automation contributed. The agency reported no recorded driver-applied or system-initiated braking or steering in the moments before impact.</p>
+      <figure class="crash-photo">
+        <img src="images/bluecruise-ntsb.jpg" alt="NTSB photographs of the damaged front and driver’s side of the Ford involved in the San Antonio crash" width="1007" height="412" loading="lazy">
+        <figcaption>San Antonio crash vehicle. <a href="https://www-s.ntsb.gov/investigations/AccidentReports/Reports/HIR2602.pdf#page=29">NTSB investigation report, Figure 6</a>.</figcaption>
+      </figure>
+      <p>A driver may see a hazard the automation missed, make a mistaken judgment, or intervene for a reason specific to that moment. Treating every takeover as a lasting preference can teach the vehicle the wrong lesson.</p>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul class="source-list">
+        <li><a href="https://waymo.com/faq/">Waymo rider FAQ</a></li>
+        <li><a href="https://www.tesla.com/support/fsd">Tesla Full Self-Driving (Supervised)</a></li>
+        <li><a href="https://www.tesla.com/ownersmanual/modely/en_us/GUID-2CB60804-9CEA-4F4B-8B04-09B991368DC5.html">Tesla Model Y owner’s manual</a></li>
+        <li><a href="https://www.ntsb.gov/news/press-releases/pages/NR20260331.aspx">NTSB findings on the two BlueCruise crashes</a></li>
+      </ul>
+    </section>
+    <a class="text-link" href="index.html#goal">← Back to the project</a>
+  </main>
+</body>
+</html>
