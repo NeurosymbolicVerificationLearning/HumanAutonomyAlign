@@ -1,0 +1,17 @@
+# CARLA generated recordings
+/carla_demo/recordings/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Local environment variables
+.env
+
+# OS-generated files
+.DS_Store
+Thumbs.db
