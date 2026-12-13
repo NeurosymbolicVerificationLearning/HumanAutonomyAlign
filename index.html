@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,21 +8,30 @@
   <link rel="stylesheet" href="styles.css">
   <script src="hero-video.js" defer></script>
   <script src="slides.js" defer></script>
+  <script src="home-navigation.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#overview">Skip to content</a>
+  <a class="skip-link" href="#intro">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html">Human-Autonomy Alignment</a>
+      <div class="home-header-brand">
+        <a class="brand" href="index.html">Human-Autonomy Alignment</a>
+        <label class="present-mode" hidden>
+          <input type="checkbox" role="switch" id="present-mode" autocomplete="off">
+          <span>Present mode</span>
+        </label>
+      </div>
       <nav aria-label="Primary">
-        <a href="#overview">Overview</a>
+        <a href="#overview" aria-current="location">Overview</a>
         <a href="#problem">Problem</a>
         <a href="#framework">Framework</a>
+        <a href="#experiment">Experiment</a>
       </nav>
     </div>
   </header>
-  <main id="overview">
-    <section class="hero" aria-labelledby="project-title">
+  <main id="intro" tabindex="-1">
+    <section class="hero scroll-stop" aria-labelledby="project-title">
+      <div class="hero-midpoint scroll-stop" aria-hidden="true"></div>
       <video id="hero-video" muted loop playsinline preload="metadata" aria-label="Self-driving research demo" controls>
         <source src="videos/drive-vid-demo-1.mp4" type="video/mp4">
         <a href="videos/drive-vid-demo-1.mp4">Open the demo video</a>
@@ -47,7 +56,7 @@
       </div>
     </section>
 
-    <div class="wrap context">
+    <div class="wrap context home-block scroll-stop" id="overview">
       <section class="split" aria-labelledby="goal">
         <div>
           <h2 id="goal">What do we care about?</h2>
@@ -71,7 +80,7 @@
       </section>
     </div>
 
-    <section class="problem" id="problem" aria-labelledby="problem-title">
+    <section class="problem home-block scroll-stop" id="problem" aria-labelledby="problem-title">
       <div class="wrap">
         <h2 id="problem-title">Problem formulation</h2>
         <p class="problem-lead"><strong>Given:</strong> A driving scene, an underspecified request, and possible driver intervention.</p>
@@ -85,7 +94,7 @@
       </div>
     </section>
 
-    <div class="wrap framework" id="framework">
+    <div class="wrap framework home-block scroll-stop" id="framework">
       <div class="action-grid">
         <section class="action-card" aria-labelledby="method-title">
           <h2 id="method-title">Proposed method</h2>
@@ -98,7 +107,9 @@
           <a class="button secondary" href="interactive-demo.html">Open interactive demo <span aria-hidden="true">→</span></a>
         </section>
       </div>
+    </div>
 
+    <div class="wrap home-block study-block scroll-stop" id="experiment">
       <div class="deck" aria-label="Study plan and hypotheses">
         <div class="deck-tabs" hidden>
           <button type="button" id="evaluation-tab" aria-controls="evaluation">Evaluation Plan</button>
@@ -122,9 +133,8 @@
           </div>
         </section>
       </div>
+      <footer class="site-footer"><a href="#intro">Back to top ↑</a></footer>
     </div>
-
   </main>
-  <footer class="wrap site-footer"><a href="#overview">Back to top ↑</a></footer>
 </body>
 </html>
