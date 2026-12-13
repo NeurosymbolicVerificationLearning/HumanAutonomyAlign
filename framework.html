@@ -6,79 +6,105 @@
   <meta name="description" content="An illustrated walkthrough of the proposed driver-alignment framework.">
   <title>Framework | Human-Autonomy Alignment</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="framework.css">
   <script src="framework.js" defer></script>
 </head>
 <body>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="index.html">Human-Autonomy Alignment</a>
   </div></header>
-  <main class="wrap research-page research-wide">
-    <h1>Framework</h1>
-    <p class="intro">Follow one request through the proposed driving framework: “Pass the car ahead.”</p>
-
-    <div class="deck framework-deck">
-      <div class="framework-stages" aria-label="Framework stages" hidden>
-        <button type="button" aria-controls="scene">1. Scene</button>
-        <button type="button" aria-controls="score">2. Score</button>
-        <button type="button" aria-controls="safety">3. Safety</button>
-        <button type="button" aria-controls="takeover">4. Takeover</button>
-        <button type="button" aria-controls="update">5. Update</button>
-        <button type="button" aria-controls="clarify">6. Clarify</button>
+  <main>
+    <section id="overview">
+      <small>Framework</small>
+      <h1>Human-autonomy alignment</h1>
+      <div class="switch" role="group" aria-label="Pipeline mode">
+        <button id="offline" aria-pressed="true">Offline training</button>
+        <button id="online" aria-pressed="false">Online driving</button>
       </div>
-      <div class="framework-story">
-        <div class="framework-copy" aria-live="polite" aria-atomic="true">
-          <article id="scene">
-            <h2>Read the scene</h2>
-            <p>A fixed driving model encodes the scene and proposes several trajectories. Each candidate can use a different gap, timing, or acceleration to pass the lead car.</p>
-          </article>
-          <article id="score">
-            <h2>Score the options</h2>
-            <p>The driver model estimates how likely the driver is to accept each candidate in this scene. It favors candidates with higher predicted acceptance and lower uncertainty.</p>
-          </article>
-          <article id="safety">
-            <h2>Apply the safety filter</h2>
-            <p>Apply independent safety constraints and execute the highest-ranked feasible trajectory. Learned driving preferences affect the ranking of feasible candidates.</p>
-          </article>
-          <article id="takeover">
-            <h2>Interpret a takeover</h2>
-            <p>Suppose the driver brakes during the maneuver. The system estimates how likely the intervention was to reflect driving preference, a real hazard, or a misperception.</p>
-          </article>
-          <article id="update">
-            <h2>Update the driver model</h2>
-            <p>Update the driver preference vector and its uncertainty in proportion to the evidence that the takeover expressed a preference. The driving model and safety filter stay fixed.</p>
-          </article>
-          <article id="clarify">
-            <h2>Decide whether to ask</h2>
-            <p>When uncertainty remains high, escalate from the small model to vision-language reasoning. Ask the driver only when the expected information gain outweighs the cost of interrupting them.</p>
-          </article>
-        </div>
-        <figure class="framework-visual" data-stage="scene" hidden>
-          <svg viewBox="0 0 450 220" aria-hidden="true">
-            <defs>
-              <marker id="path-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0 0 7 3 0 6Z" fill="#225b49"/>
-              </marker>
-            </defs>
-            <rect x="12" y="35" width="426" height="150" rx="12" fill="#dce6e1"/>
-            <path d="M17 110H433" stroke="#fff" stroke-width="3" stroke-dasharray="16 13"/>
-            <path class="path-alt" d="M109 156C210 156 212 75 350 75" fill="none" stroke="#879c93" stroke-width="4" stroke-dasharray="8 6"/>
-            <path class="path-main" d="M109 156C156 156 160 66 253 66H379" fill="none" stroke="#225b49" stroke-width="4" marker-end="url(#path-arrow)"/>
-            <rect x="236" y="131" width="58" height="33" rx="8" fill="#687971"/>
-            <rect x="62" y="133" width="51" height="30" rx="8" fill="#225b49"/>
-            <circle class="feedback-mark" cx="106" cy="149" r="31" fill="none" stroke="#ad5837" stroke-width="4"/>
-          </svg>
-          <figcaption id="framework-caption">Candidate passing trajectories</figcaption>
-        </figure>
-      </div>
-      <div class="framework-controls" hidden>
-        <button class="button secondary" type="button" id="framework-prev">Previous</button>
-        <button class="button secondary" type="button" id="framework-next">Next</button>
-        <button class="button" type="button" id="framework-play">Play</button>
-        <button class="button secondary" type="button" id="framework-reset">Restart</button>
-        <span id="framework-progress">1 / 6</span>
-      </div>
-    </div>
-    <a class="text-link" href="index.html#framework">← Back to the project</a>
+      <p id="summary" aria-live="polite"></p>
+      <figure id="pipeline"></figure>
+      <footer id="legend"></footer>
+    </section>
+    <section id="scene">
+      <small>Scenario</small>
+      <h2>Pass now or stay in lane?</h2>
+      <p>There’s one lane in each direction. The green car catches up to a slower car. Both plans start at the same place and time.</p>
+      <figure class="roads">
+        <div><strong>A · Pass now</strong><div id="pass"></div>Enter the opposing lane, pass and return.</div>
+        <div><strong>B · Stay in lane</strong><div id="stay"></div>Match the lead car’s speed and follow.</div>
+      </figure>
+      <footer><button id="compare">Replay both plans</button>Both views show the same stretch of road.</footer>
+    </section>
+    <section id="model">
+      <small>Driving model</small>
+      <h2>How does the car generate options?</h2>
+      <p>The encoder turns camera and LiDAR inputs into a representation of the scene. The decoder uses it to predict possible paths and speeds.</p>
+      <figure class="flow">
+        <div>Camera + LiDAR<em>Perception</em></div>→<div>Encoder<em>Scene features</em></div>→<div>Decoder<em>Trajectories</em></div>→<div class="plans"><b>A · Pass now</b><b>B · Stay in lane</b></div>
+      </figure>
+      <footer>The driving model stays fixed. A separate model learns which plan each user prefers.</footer>
+    </section>
+    <section id="pairs">
+      <small>Offline training</small>
+      <h2>Two users, two different choices</h2>
+      <p>Show both users the same two plans. Ask each one, “Which would you prefer the car to do?”</p>
+      <figure class="votes">
+        <div>Participant</div><div>A · Pass now</div><div>B · Stay in lane</div>
+        <strong>User 1</strong><b>✓ Preferred</b><span>—</span>
+        <strong>User 2</strong><span>—</span><b>✓ Preferred</b>
+      </figure>
+      <footer>Repeat across scenes. Save each choice with the user ID, scene and both plans so individual differences remain visible.</footer>
+    </section>
+    <section id="space">
+      <small>Contrastive learning</small>
+      <h2>One map for plans and preferences</h2>
+      <p>A trajectory encoder describes each plan. A shared projector combines that description with the scene to place the plan on a preference map.</p>
+      <figure class="preference-diagram">
+        <div class="map" role="img" aria-label="User 1 is closer to A. User 2 is closer to B."><b>A</b><b>B</b><i>User 1</i><i>User 2</i></div>
+        <div>Each star represents a user’s preference vector.<em>Contrastive learning brings User 1 closer to A than B. For User 2, it does the reverse.</em></div>
+      </figure>
+      <footer>Across many comparisons, we train the trajectory encoder, projector and user vectors together.</footer>
+    </section>
+    <section id="rank">
+      <small>Online driving</small>
+      <h2>The car starts by staying in lane</h2>
+      <p>For a new user, the car starts with an estimate learned from previous users. In this example, following the lead car scores higher.</p>
+      <figure class="ranking">
+        <div>A · Pass now <meter id="scoreA" min="0" max="1" value=".4"></meter><span id="a">0.40</span><b id="gate">Feasible</b></div>
+        <div>B · Stay in lane <meter min="0" max="1" value=".6"></meter> 0.60 <b>Feasible</b></div>
+        <em>Illustrative similarity scores · Higher means a closer match.</em>
+      </figure>
+      <footer><button id="traffic" aria-pressed="false">Add oncoming traffic</button><span id="decision" aria-live="polite">Both plans pass the safety check. B ranks first.</span></footer>
+    </section>
+    <section id="feedback">
+      <small>Human intervention</small>
+      <h2>“Can you pass the car ahead?”</h2>
+      <p>The car is still following. The driver’s request gives us strong evidence that they prefer A over B. For less explicit interventions, the system considers other causes.</p>
+      <figure class="reasons">
+        <div>Preference<em>“Please pass.”</em><strong>Learn from A over B</strong></div>
+        <div>Hazard<em>“A car appeared.”</em><strong>Address the hazard</strong></div>
+        <div>Misperception<em>“I thought I saw a car.”</em><strong>Check the scene</strong></div>
+      </figure>
+      <footer>When the cause is unclear, use vision-language reasoning. Ask for clarification only when the answer is worth the interruption.</footer>
+    </section>
+    <section id="update">
+      <small>Online personalization</small>
+      <h2>What changes after the request?</h2>
+      <p>Move this user’s preference vector toward passing and away from following. Give ambiguous feedback less weight.</p>
+      <figure class="preference-diagram">
+        <div class="map" id="personal" role="img" aria-label="New user starts closer to B"><b>A</b><b>B</b><i>New user</i></div>
+        <div>Only this user’s vector and its uncertainty change. The projector stays fixed.<em>Even when A ranks first, the car must check for oncoming traffic before passing.</em></div>
+      </figure>
+      <footer><button id="learn">Apply request</button><span id="result" aria-live="polite">Before feedback, B ranks first.</span></footer>
+    </section>
   </main>
+  <div class="bar">
+    <a href="index.html#framework">← Project</a>
+    <button id="prev" aria-label="Previous section">←</button>
+    <select aria-label="Go to section"></select>
+    <button id="next" aria-label="Next section">→</button>
+    <button id="play">Play</button><button id="replay">Replay</button>
+    <button id="full" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+  </div>
 </body>
 </html>
