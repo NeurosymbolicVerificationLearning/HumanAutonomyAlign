@@ -46,21 +46,20 @@
     <section class="people" id="people" aria-label="Authors">
       <div class="wrap">
         <ul class="people-grid">
+          <li><img src="images/Yunhao_Yang_1.avif" alt="" width="112" height="112"><h3><a href="https://yunhaoyang234.github.io/">Yunhao</a></h3><p class="affiliation">UT Austin</p><p>Framework design and implementation</p></li>
+          <li><img src="images/Vivian.avif" alt="" width="112" height="112"><h3><a href="https://shenghui-chen.com/">Shenghui (Vivian) Chen</a></h3><p class="affiliation">UT Austin</p><p>Interactive demo</p></li>
           <li><img src="images/portrait-placeholder.svg" alt="" width="112" height="112"><h3>Arvind</h3><p class="affiliation">Columbia University</p><p>Background search and baseline integration</p></li>
           <li><img src="images/portrait-placeholder.svg" alt="" width="112" height="112"><h3>Corey</h3><p class="affiliation">University of Virginia</p><p>Literature review</p></li>
           <li><img src="images/portrait-placeholder.svg" alt="" width="112" height="112"><h3>Samuel</h3><p class="affiliation">Iowa State University</p><p>Evaluation design and metrics</p></li>
-          <li><img src="images/Vivian.avif" alt="" width="112" height="112"><h3><a href="https://shenghui-chen.com/">Vivian</a></h3><p class="affiliation">UT Austin</p><p>Interactive demo</p></li>
-          <li><img src="images/Yunhao_Yang_1.avif" alt="" width="112" height="112"><h3><a href="https://yunhaoyang234.github.io/">Yunhao</a></h3><p class="affiliation">UT Austin</p><p>Framework design and implementation</p></li>
         </ul>
-        <p class="author-order">Authors are listed alphabetically by first name.</p>
       </div>
     </section>
 
     <div class="wrap context home-block scroll-stop" id="overview">
       <section class="split" aria-labelledby="goal">
         <div>
-          <h2 id="goal">What do we care about?</h2>
-          <p>We want supervised driving systems to learn driver preferences, recognize ambiguous feedback, and adapt within independent safety limits.</p>
+          <h2 id="goal">Background</h2>
+          <p>More personal cars now have automated driving features. Drivers still have preferences about how the car drives, even when they aren’t controlling it themselves. They may want gentler acceleration, more space from other cars, or a different moment to change lanes.</p>
           <a class="text-link" href="background.html">Background <span aria-hidden="true">→</span></a>
         </div>
         <figure>
@@ -70,8 +69,8 @@
       <section class="split split-reverse" aria-labelledby="background">
         <div>
           <h2 id="background">Why do we care?</h2>
-          <p>“Pass the car ahead” leaves the gap, timing, and acceleration open. If the driver intervenes, they might be expressing a preference, reacting to a hazard, or misunderstanding what the vehicle is doing.</p>
-          <p>Supervised automation gives the driver a way to intervene. The vehicle still needs context to interpret that intervention and decide whether to adapt.</p>
+          <p>“Pass the car ahead” sounds simple. The vehicle still has to decide when to move over and how quickly to accelerate.</p>
+          <p>If the driver takes over, what should the vehicle learn? The maneuver may have felt too aggressive, the driver may have spotted a hazard, or the vehicle’s plan may have been unclear. Treating every takeover as a preference correction could teach the vehicle the wrong lesson.</p>
           <a class="text-link" href="related-works.html">Related Works <span aria-hidden="true">→</span></a>
         </div>
         <figure>
@@ -83,14 +82,8 @@
     <section class="problem home-block scroll-stop" id="problem" aria-labelledby="problem-title">
       <div class="wrap">
         <h2 id="problem-title">Problem formulation</h2>
-        <p class="problem-lead"><strong>Given:</strong> A driving scene, an underspecified request, and possible driver intervention.</p>
-        <p class="problem-lead"><strong>Goal:</strong> Choose a safe maneuver that matches the driver’s preferences.</p>
-        <dl class="problem-grid">
-          <div><dt>Observe</dt><dd>The driving scene, candidate trajectories, the driver’s instruction, and any takeover.</dd></div>
-          <div><dt>Learn</dt><dd>The driver’s preferences and driving style from their feedback.</dd></div>
-          <div><dt>Decide</dt><dd>Which safety-feasible trajectory to execute, whether to update the preference model, and when to ask for clarification.</dd></div>
-        </dl>
-        <p class="constraint">Safety constraints apply independently of the learned driver preferences.</p>
+        <p class="problem-lead"><strong>Given:</strong> A driving scene, a driver’s request, and any intervention along the way.</p>
+        <p class="problem-lead"><strong>Goal:</strong> Choose a safe maneuver that fits the driver’s preferences, while deciding when to learn from an intervention and when to ask for clarification.</p>
       </div>
     </section>
 
