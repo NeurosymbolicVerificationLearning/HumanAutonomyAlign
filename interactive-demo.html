@@ -5,15 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interactive Demo | Human-Autonomy Alignment</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="interactive-demo.css">
+  <script src="interactive-demo.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner"><a class="brand" href="index.html">Human-Autonomy Alignment</a></div>
   </header>
-  <main class="wrap placeholder">
-    <h1>Interactive Demo</h1>
-    <p>The interactive passing scenario will be added here.</p>
-    <a class="text-link" href="index.html#framework">← Back to the project</a>
+  <main class="wrap demo">
+    <h1>Interactive demo</h1>
+    <div class="demo-toolbar">
+      <div class="scenario-controls" role="group" aria-label="Scenario">
+        <button class="scenario-button" type="button" data-scenario="1" aria-pressed="true">Scenario 1</button>
+        <button class="scenario-button" type="button" data-scenario="2" aria-pressed="false">Scenario 2</button>
+      </div>
+      <button class="reset-button" id="reset-demo" type="button">Reset</button>
+    </div>
+
+    <div class="demo-stage">
+      <div class="video-panel">
+        <video id="scenario-video" controls playsinline preload="auto" aria-label="Scenario 1, segment 1, default driving style">
+          <source src="videos/mountain-loop/segment_01_default.mp4?v=20261214-20s" type="video/mp4">
+          <a href="videos/mountain-loop/segment_01_default.mp4?v=20261214-20s">Open the driving video</a>
+        </video>
+        <video id="next-scenario-video" controls playsinline preload="auto" aria-label="Next driving segment" hidden></video>
+        <p class="video-empty" id="video-empty" hidden>Scenario 2 video coming soon.</p>
+      </div>
+      <div class="response-controls" role="group" aria-labelledby="response-prompt">
+        <h2 id="response-prompt">Would you like the car to drive differently?</h2>
+        <button class="response-button" type="button" data-response="A" aria-pressed="false">Keep driving this way</button>
+        <button class="response-button" type="button" data-response="B" aria-pressed="false">Overtake sooner</button>
+        <button class="response-button" type="button" data-response="C" aria-pressed="false">Drive more cautiously</button>
+      </div>
+      <p class="demo-status" id="demo-status" role="status"></p>
+
+      <section class="latent-panel" aria-labelledby="latent-title">
+        <div class="latent-placeholder">
+          <h2 id="latent-title">Latent space</h2>
+          <span>Visualization coming soon</span>
+        </div>
+      </section>
+      <section class="preference-panel" aria-labelledby="preference-title">
+      <div class="preference-heading">
+        <h2 id="preference-title">Driving style</h2>
+        <output id="driving-style-value" aria-live="polite">Default</output>
+      </div>
+      <details class="history-disclosure">
+        <summary>Selection history</summary>
+        <p class="queued-style" id="queued-style" role="status" hidden></p>
+        <ol class="preference-history" id="preference-history" aria-label="Selection history, newest first">
+          <li>No selections yet.</li>
+        </ol>
+      </details>
+      </section>
+    </div>
   </main>
 </body>
 </html>
