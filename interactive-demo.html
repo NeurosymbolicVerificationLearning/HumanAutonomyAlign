@@ -24,7 +24,7 @@
 
     <div class="demo-stage">
       <div class="video-panel">
-        <video id="scenario-video" controls playsinline preload="auto" aria-label="Scenario 1, segment 1, default driving style">
+        <video id="scenario-video" controls playsinline preload="auto" aria-label="Scenario 1, segment 1, Default driving style">
           <source src="videos/mountain-loop/segment_01_default.mp4?v=20261214-20s" type="video/mp4">
           <a href="videos/mountain-loop/segment_01_default.mp4?v=20261214-20s">Open the driving video</a>
         </video>
@@ -39,9 +39,25 @@
       <p class="demo-status" id="demo-status" role="status"></p>
 
       <section class="latent-panel" aria-labelledby="latent-title">
-        <div class="latent-placeholder">
+        <div class="latent-map">
           <h2 id="latent-title">Latent space</h2>
-          <span>Visualization coming soon</span>
+          <div class="trajectory-plot">
+            <svg viewBox="0 0 220 260" role="img" aria-label="Six trajectories. The ring marks the displayed video and the star marks your preference.">
+              <defs>
+                <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="8" cy="8" r="1.2" fill="#c5d6ce"/>
+                </pattern>
+              </defs>
+              <rect width="220" height="260" fill="url(#grid)"/>
+              <g id="trajectory-points"></g>
+              <circle id="current-trajectory" r="18" fill="none" stroke="#162821" stroke-width="2.5"/>
+              <path id="user-vector" d="M0 -13 3.7 -4.3 13 -4 5.6 2 8 12 0 6.5 -8 12 -5.6 2 -13 -4 -3.7 -4.3Z" fill="#d66114" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="map-key">
+            <span class="mountain">Scenario 1</span><span class="rain">Scenario 2</span>
+            <span class="preference">Preference</span><span class="displayed">Current video</span>
+          </div>
         </div>
       </section>
       <section class="preference-panel" aria-labelledby="preference-title">
@@ -49,13 +65,6 @@
         <h2 id="preference-title">Driving style</h2>
         <output id="driving-style-value" aria-live="polite">Default</output>
       </div>
-      <details class="history-disclosure">
-        <summary>Selection history</summary>
-        <p class="queued-style" id="queued-style" role="status" hidden></p>
-        <ol class="preference-history" id="preference-history" aria-label="Selection history, newest first">
-          <li>No selections yet.</li>
-        </ol>
-      </details>
       </section>
     </div>
   </main>

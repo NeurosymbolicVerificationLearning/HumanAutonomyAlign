@@ -4,9 +4,7 @@
   const scenarios = [...document.querySelectorAll('[data-scenario]')];
   const responses = [...document.querySelectorAll('[data-response]')];
   const styleValue = document.getElementById('driving-style-value');
-  const queuedStyle = document.getElementById('queued-style');
-  const history = document.getElementById('preference-history');
-  const styleLabels = { default: 'Default', aggressive: 'Aggressive', conservative: 'Conservative' };
+  const styleLabels = { default: 'Default', aggressive: 'Earlier passing', conservative: 'More cautious' };
   const scenarioClips = {
     '1': { folder: 'mountain-loop', version: '20261214-20s' },
     '2': { folder: 'city-highway-rain', version: '20261214-rain' }
@@ -16,8 +14,43 @@
   let segment = 1;
   let currentStyle = 'default';
   let drivingStyle = 'default';
-  let selectionCount = 0;
   let playbackVersion = 0;
+
+  // Both segments of a scenario/style pair share one illustrative embedding.
+  const trajectories = {
+    1: { aggressive: [38, 49], default: [165, 91], conservative: [40, 184] },
+    2: { aggressive: [95, 29], default: [180, 150], conservative: [98, 226] }
+  };
+  const initialPreference = [132, 128];
+  let preference = initialPreference;
+  const points = document.getElementById('trajectory-points');
+  const ring = document.getElementById('current-trajectory');
+  const star = document.getElementById('user-vector');
+
+  for (const [id, candidates] of Object.entries(trajectories)) {
+    for (const [x, y] of Object.values(candidates)) {
+      const point = document.createElementNS(points.namespaceURI, 'circle');
+      point.setAttribute('class', id === '1' ? 'mountain' : 'rain');
+      point.setAttribute('cx', x);
+      point.setAttribute('cy', y);
+      point.setAttribute('r', 8);
+      points.append(point);
+    }
+  }
+
+  function nearestStyle() {
+    const candidates = trajectories[scenario];
+    const distance = ([x, y]) => Math.hypot(x - preference[0], y - preference[1]);
+    return Object.keys(candidates).reduce((best, style) =>
+      distance(candidates[style]) < distance(candidates[best]) ? style : best);
+  }
+
+  function renderMap() {
+    const [x, y] = trajectories[scenario][currentStyle];
+    ring.setAttribute('cx', x);
+    ring.setAttribute('cy', y);
+    star.style.transform = `translate(${preference[0]}px, ${preference[1]}px)`;
+  }
 
   function clipPath(part, style) {
     const { folder, version } = scenarioClips[scenario];
@@ -38,25 +71,8 @@
   }
 
   function renderStyle() {
+    renderMap();
     styleValue.textContent = styleLabels[currentStyle];
-    queuedStyle.hidden = drivingStyle === currentStyle;
-    queuedStyle.textContent = `${styleLabels[drivingStyle]} · next segment`;
-  }
-
-  function recordSelection(button, previous) {
-    if (selectionCount === 0) history.replaceChildren();
-    selectionCount += 1;
-    const entry = document.createElement('li');
-    const label = document.createElement('span');
-    label.textContent = `${selectionCount}. ${button.textContent.trim()}`;
-    const change = document.createElement('span');
-    change.className = 'state-change';
-    change.textContent = previous === drivingStyle
-      ? `${styleLabels[drivingStyle]} (unchanged)`
-      : `${styleLabels[previous]} → ${styleLabels[drivingStyle]} (next segment)`;
-    entry.append(label, change);
-    history.prepend(entry);
-    history.scrollTop = 0;
   }
 
   function clearResponse() {
@@ -67,6 +83,7 @@
   function selectScenario(nextScenario) {
     playbackVersion += 1;
     scenario = nextScenario;
+    drivingStyle = nearestStyle();
     players.forEach(player => { player.pause(); player.hidden = true; });
     activePlayer = 0;
     segment = 1;
@@ -109,10 +126,11 @@
     if (button.dataset.scenario !== scenario) selectScenario(button.dataset.scenario);
   }));
   responses.forEach(button => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    const previous = drivingStyle;
-    drivingStyle = { B: 'aggressive', C: 'conservative' }[button.dataset.response] || currentStyle;
-    recordSelection(button, previous);
+    const choice = { B: 'aggressive', C: 'conservative' }[button.dataset.response] || currentStyle;
+    const target = trajectories[scenario][choice];
+    // Keep some prior evidence while moving toward the requested trajectory.
+    preference = preference.map((value, i) => value + .76 * (target[i] - value));
+    drivingStyle = nearestStyle();
     responses.forEach(response => response.setAttribute('aria-pressed', String(response === button)));
     renderStyle();
     prepareNext();
@@ -121,15 +139,12 @@
       : `${styleLabels[drivingStyle]} driving starts in the next segment.`;
   }));
   document.getElementById('reset-demo').addEventListener('click', () => {
-    drivingStyle = 'default';
+    preference = initialPreference;
     selectScenario(scenario);
-    selectionCount = 0;
-    const entry = document.createElement('li');
-    entry.textContent = 'No selections yet.';
-    history.replaceChildren(entry);
     status.textContent = 'Demo reset.';
   });
 
+  renderMap();
   players[0].dataset.clip = clipPath(1, 'default');
   prepareNext();
 })();

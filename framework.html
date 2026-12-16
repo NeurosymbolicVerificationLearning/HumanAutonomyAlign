@@ -28,74 +28,67 @@
     <section id="scene">
       <small>Scenario</small>
       <h2>Pass now or stay in lane?</h2>
-      <p>There’s one lane in each direction. The green car catches up to a slower car. Both plans start at the same place and time.</p>
+      <p>There’s one lane in each direction. The green car catches up to a slower car. Both trajectories start at the same place and time.</p>
       <figure class="roads">
-        <div><strong>A · Pass now</strong><div id="pass"></div>Enter the opposing lane, pass and return.</div>
-        <div><strong>B · Stay in lane</strong><div id="stay"></div>Match the lead car’s speed and follow.</div>
+        <div><strong>Pass</strong><div id="pass"></div>Enter the opposing lane, pass and return.</div>
+        <div><strong>Stay</strong><div id="stay"></div>Match the lead car’s speed and follow.</div>
       </figure>
-      <footer><button id="compare">Replay both plans</button>Both views show the same stretch of road.</footer>
+      <footer><button id="compare">Replay both trajectories</button>Both views show the same stretch of road.</footer>
     </section>
     <section id="model">
-      <small>Driving model</small>
-      <h2>How does the car generate options?</h2>
-      <p>The encoder turns camera and LiDAR inputs into a representation of the scene. The decoder uses it to predict possible paths and speeds.</p>
-      <figure class="flow">
-        <div>Camera + LiDAR<em>Perception</em></div>→<div>Encoder<em>Scene features</em></div>→<div>Decoder<em>Trajectories</em></div>→<div class="plans"><b>A · Pass now</b><b>B · Stay in lane</b></div>
-      </figure>
-      <footer>The driving model stays fixed. A separate model learns which plan each user prefers.</footer>
-    </section>
-    <section id="pairs">
-      <small>Offline training</small>
-      <h2>Two users, two different choices</h2>
-      <p>Show both users the same two plans. Ask each one, “Which would you prefer the car to do?”</p>
-      <figure class="votes">
-        <div>Participant</div><div>A · Pass now</div><div>B · Stay in lane</div>
-        <strong>User 1</strong><b>✓ Preferred</b><span>—</span>
-        <strong>User 2</strong><span>—</span><b>✓ Preferred</b>
-      </figure>
-      <footer>Repeat across scenes. Save each choice with the user ID, scene and both plans so individual differences remain visible.</footer>
+      <small>Driving model and user choices</small>
+      <h2>Same trajectories, different choices</h2>
+      <p>The encoder turns sensor data into scene features. The decoder uses those features to generate two trajectories for each user to compare.</p>
+      <figure id="generation"></figure>
+      <footer>Record the scene, both trajectories and each user’s choice. Repeat across many scenes.</footer>
     </section>
     <section id="space">
       <small>Contrastive learning</small>
-      <h2>One map for plans and preferences</h2>
-      <p>A trajectory encoder describes each plan. A shared projector combines that description with the scene to place the plan on a preference map.</p>
-      <figure class="preference-diagram">
-        <div class="map" role="img" aria-label="User 1 is closer to A. User 2 is closer to B."><b>A</b><b>B</b><i>User 1</i><i>User 2</i></div>
-        <div>Each star represents a user’s preference vector.<em>Contrastive learning brings User 1 closer to A than B. For User 2, it does the reverse.</em></div>
+      <h2>How preferences shape the map</h2>
+      <p>User 1 chooses Pass. User 2 chooses Stay. Training moves each user’s star closer to their preferred trajectory and farther from the other one.</p>
+      <figure class="duo">
+        <div id="training"></div>
+        <div><strong>What moves?</strong><em>Dots move as the projector learns how to represent each trajectory.</em><em>Stars move as we learn a preference vector for each user.</em></div>
       </figure>
-      <footer>Across many comparisons, we train the trajectory encoder, projector and user vectors together.</footer>
+      <footer><button id="train">Replay training</button>Illustrative positions before and after training. The driving model stays fixed.</footer>
     </section>
     <section id="rank">
       <small>Online driving</small>
-      <h2>The car starts by staying in lane</h2>
-      <p>For a new user, the car starts with an estimate learned from previous users. In this example, following the lead car scores higher.</p>
-      <figure class="ranking">
-        <div>A · Pass now <meter id="scoreA" min="0" max="1" value=".4"></meter><span id="a">0.40</span><b id="gate">Feasible</b></div>
-        <div>B · Stay in lane <meter min="0" max="1" value=".6"></meter> 0.60 <b>Feasible</b></div>
-        <em>Illustrative similarity scores · Higher means a closer match.</em>
+      <h2>When can User 1 pass?</h2>
+      <p>User 1 prefers Pass. Switch on oncoming traffic to see how the safety check changes the decision while the preference scores stay the same.</p>
+      <figure class="duo">
+        <div id="trafficRoad"></div>
+        <div class="scores">
+          <strong>Preference</strong><strong>Safety check</strong>
+          <span class="pass">Pass · 75%</span><b id="gate">Feasible</b>
+          <span class="stay">Stay · 25%</span><b>Feasible</b>
+        </div>
       </figure>
-      <footer><button id="traffic" aria-pressed="false">Add oncoming traffic</button><span id="decision" aria-live="polite">Both plans pass the safety check. B ranks first.</span></footer>
+      <footer><button id="traffic" aria-pressed="false">Add oncoming traffic</button><span id="decision" aria-live="polite">Clear road · Pass is preferred and feasible.</span></footer>
     </section>
     <section id="feedback">
       <small>Human intervention</small>
       <h2>“Can you pass the car ahead?”</h2>
-      <p>The car is still following. The driver’s request gives us strong evidence that they prefer A over B. For less explicit interventions, the system considers other causes.</p>
+      <p>A new user gets in. The initial estimate favors Stay, so the car follows. On a clear road, the user asks to pass. What explains the intervention?</p>
       <figure class="reasons">
-        <div>Preference<em>“Please pass.”</em><strong>Learn from A over B</strong></div>
+        <div>Preference<em>“Please pass.”</em><strong>Strong evidence for Pass</strong></div>
         <div>Hazard<em>“A car appeared.”</em><strong>Address the hazard</strong></div>
         <div>Misperception<em>“I thought I saw a car.”</em><strong>Check the scene</strong></div>
       </figure>
-      <footer>When the cause is unclear, use vision-language reasoning. Ask for clarification only when the answer is worth the interruption.</footer>
+      <footer>For ambiguous feedback, use vision-language reasoning. Ask for clarification only when the answer is worth the interruption.</footer>
     </section>
     <section id="update">
       <small>Online personalization</small>
-      <h2>What changes after the request?</h2>
-      <p>Move this user’s preference vector toward passing and away from following. Give ambiguous feedback less weight.</p>
-      <figure class="preference-diagram">
-        <div class="map" id="personal" role="img" aria-label="New user starts closer to B"><b>A</b><b>B</b><i>New user</i></div>
-        <div>Only this user’s vector and its uncertainty change. The projector stays fixed.<em>Even when A ranks first, the car must check for oncoming traffic before passing.</em></div>
+      <h2>One request changes one user’s vector</h2>
+      <p>The new user prefers Pass in this situation. Apply the request to see how the car ranks the same two trajectories next time.</p>
+      <figure class="duo">
+        <div id="personal"></div>
+        <div><strong>New user’s preference</strong>
+          <div id="weights"></div>
+          <em>The projector and trajectory points stay fixed. The star moves toward Pass.</em>
+        </div>
       </figure>
-      <footer><button id="learn">Apply request</button><span id="result" aria-live="polite">Before feedback, B ranks first.</span></footer>
+      <footer><button id="learn">Apply request</button><span id="result" aria-live="polite">The population estimate favors Stay.</span></footer>
     </section>
   </main>
   <div class="bar">
