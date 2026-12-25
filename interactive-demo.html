@@ -8,12 +8,12 @@
   <link rel="stylesheet" href="interactive-demo.css">
   <script src="interactive-demo.js" defer></script>
 </head>
-<body>
+<body class="demo-page">
   <header class="site-header">
-    <div class="wrap header-inner"><a class="brand" href="index.html">Human-Autonomy Alignment</a></div>
+    <div class="wrap header-inner"><a class="brand" href="index.html">Human-Autonomy Alignment</a>
+    <a class="back-link" href="index.html#framework">← Back to project</a></div>
   </header>
-  <main class="wrap demo">
-    <h1>Interactive demo</h1>
+  <main class="wrap demo" aria-label="Interactive demo">
     <div class="demo-toolbar">
       <div class="scenario-controls" role="group" aria-label="Scenario">
         <button class="scenario-button" type="button" data-scenario="1" aria-pressed="true">Scenario 1</button>
@@ -24,11 +24,11 @@
 
     <div class="demo-stage">
       <div class="video-panel">
-        <video id="scenario-video" controls playsinline preload="auto" aria-label="Scenario 1, segment 1, Default driving style">
+        <video id="scenario-video" controls muted playsinline preload="auto" aria-label="Scenario 1, segment 1, Default driving style">
           <source src="videos/mountain-loop/segment_01_default.mp4?v=20261214-20s" type="video/mp4">
           <a href="videos/mountain-loop/segment_01_default.mp4?v=20261214-20s">Open the driving video</a>
         </video>
-        <video id="next-scenario-video" controls playsinline preload="auto" aria-label="Next driving segment" hidden></video>
+        <video id="next-scenario-video" controls muted playsinline preload="auto" aria-label="Next driving segment" hidden></video>
       </div>
       <div class="response-controls" role="group" aria-labelledby="response-prompt">
         <h2 id="response-prompt">Would you like the car to drive differently?</h2>

@@ -8,6 +8,15 @@ function selectSlide(index, moveFocus = false) {
     tab.setAttribute('aria-selected', String(selected));
     tab.tabIndex = selected ? 0 : -1;
     slides[tabIndex].hidden = !selected;
+    for (const video of slides[tabIndex].querySelectorAll('video')) {
+      if (selected) {
+        video.play().catch(() => {
+          // Native controls remain available if the browser blocks autoplay.
+        });
+      } else {
+        video.pause();
+      }
+    }
   });
 
   if (moveFocus) tabs[index].focus();

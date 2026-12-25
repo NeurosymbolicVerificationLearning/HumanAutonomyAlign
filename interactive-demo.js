@@ -80,8 +80,16 @@
     status.textContent = '';
   }
 
+  function playClip(player) {
+    const version = ++playbackVersion;
+    player.play().catch(error => {
+      if (version === playbackVersion && error.name !== 'AbortError') {
+        status.textContent = 'Automatic playback is unavailable.';
+      }
+    });
+  }
+
   function selectScenario(nextScenario) {
-    playbackVersion += 1;
     scenario = nextScenario;
     drivingStyle = nearestStyle();
     players.forEach(player => { player.pause(); player.hidden = true; });
@@ -96,13 +104,12 @@
     scenarios.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scenario === scenario)));
     clearResponse();
     renderStyle();
+    playClip(player);
   }
 
   players.forEach(player => {
     player.addEventListener('ended', () => {
       if (player !== players[activePlayer]) return;
-      playbackVersion += 1;
-      const version = playbackVersion;
       player.hidden = true;
       activePlayer = 1 - activePlayer;
       segment = segment === 1 ? 2 : 1;
@@ -112,9 +119,7 @@
       next.hidden = false;
       renderStyle();
       status.textContent = '';
-      next.play().catch(() => {
-        if (version === playbackVersion) status.textContent = 'Press play to continue.';
-      });
+      playClip(next);
       prepareNext();
     });
     player.addEventListener('error', () => {
@@ -147,4 +152,5 @@
   renderMap();
   players[0].dataset.clip = clipPath(1, 'default');
   prepareNext();
+  playClip(players[0]);
 })();
