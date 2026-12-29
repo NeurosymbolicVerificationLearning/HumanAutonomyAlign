@@ -7,8 +7,11 @@
   --green: #225b49;
   --line: #d6e1db;
   --tint: #edf3ef;
-  --serif: Georgia, "Times New Roman", serif;
-  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+  --font-sans: "Avenir Next", Avenir, system-ui, sans-serif;
+  --section-space: clamp(2.5rem, 6vw, 5rem);
+  --panel-space: clamp(1.25rem, 3vw, 2rem);
+  --header-height: 4.6rem;
+  font-family: var(--font-sans);
   color: var(--ink);
   background: var(--paper);
   line-height: 1.6;
@@ -21,8 +24,8 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid #397d69; outline-offset: 4px; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 h1, h2, h3 { line-height: 1.1; }
-h1 { font-size: clamp(2.65rem, 5.5vw, 5.2rem); letter-spacing: -.065em; font-weight: 650; }
-h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); letter-spacing: -.045em; font-weight: 650; }
+h1 { font-size: clamp(2.65rem, 5.5vw, 5.2rem); letter-spacing: -.035em; font-weight: 650; }
+h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); letter-spacing: -.025em; font-weight: 650; }
 h3 { font-size: 1.12rem; }
 p + p { margin-top: .9rem; }
 img, video { display: block; max-width: 100%; }
@@ -101,7 +104,7 @@ nav a:hover { background: var(--tint); color: var(--green); }
   pointer-events: none;
 }
 .hero-content { padding-block: 1.25rem 3.25rem; pointer-events: none; }
-.hero h1 { max-width: 13ch; }
+.hero h1 { max-width: 19ch; }
 .subtitle { color: #f0f5f1; font-size: clamp(1.1rem, 2vw, 1.45rem); margin-top: 1rem; }
 .hero-control {
   position: absolute;
@@ -117,7 +120,7 @@ nav a:hover { background: var(--tint); color: var(--green); }
 }
 
 .context { border-top: 1px solid var(--line); }
-.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.4rem, 7vw, 6rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.4rem, 7vw, 6rem); padding-block: var(--section-space); }
 .home-page .split + .split { margin-top: 1.5rem; }
 .split ul, .action-card p { color: var(--muted); margin-top: .9rem; }
 .split ul { padding-left: 1.2rem; margin-bottom: 0; }
@@ -126,17 +129,16 @@ nav a:hover { background: var(--tint); color: var(--green); }
 figure img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .85rem; background: var(--tint); }
 .text-link { display: inline-block; width: fit-content; color: var(--green); font-weight: 700; text-underline-offset: .22em; margin-top: 1.1rem; }
 
-.problem { background: #e8eef2; color: #222f3b; padding-block: clamp(3rem, 7vw, 5.5rem); font-family: var(--serif); }
-.problem h2 { font-weight: 500; font-size: clamp(2.2rem, 4vw, 3.35rem); }
+.problem { background: #e8eef2; color: #222f3b; padding-block: var(--section-space); }
 .problem-lead { max-width: 50rem; font-size: clamp(1.2rem, 2.5vw, 1.65rem); line-height: 1.4; margin-top: 1rem; }
 .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
 .problem-grid > div { border-top: 1px solid #adbec9; padding-top: .75rem; }
 .problem-grid dt { font-weight: bold; font-size: 1.15rem; margin-bottom: .35rem; }
 .constraint { margin-top: 1.5rem; font-style: italic; }
 
-.framework { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.framework { padding-block: var(--section-space); }
 .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-.action-card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); background: var(--white); border-radius: 1rem; }
+.action-card { display: flex; flex-direction: column; align-items: flex-start; padding: var(--panel-space); border: 1px solid var(--line); background: var(--white); border-radius: 1rem; }
 .action-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 .action-card p { margin-bottom: 1.5rem; }
 .button { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding: .65rem 1rem; background: var(--green); color: var(--white); border: 1px solid var(--green); border-radius: .5rem; text-decoration: none; font-weight: 700; }
@@ -148,7 +150,7 @@ figure img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; 
 .deck-tabs { display: grid; grid-template-columns: 1fr 1.35fr 1fr; padding-inline: clamp(.65rem, 3vw, 2rem); border-bottom: 1px solid var(--line); }
 .deck-tabs button { padding: .85rem .5rem; font: inherit; font-weight: 650; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
 .deck-tabs button[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green); }
-.slide { padding: clamp(1.25rem, 4vw, 3rem); }
+.slide { padding: var(--panel-space); }
 .slide + .slide { border-top: 1px solid var(--line); }
 .deck-tabs:not([hidden]) ~ .slide { min-height: 22rem; border: 0; animation: enter .35s ease-out; }
 .slide-intro { margin-top: .5rem; color: var(--muted); }
@@ -190,9 +192,9 @@ figure img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; 
   .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.research-page { max-width: 860px; padding-block: clamp(2.5rem, 7vw, 5rem); }
+.research-page { max-width: 860px; padding-block: var(--section-space); }
 .research-page h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
-.research-page h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.research-page h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); }
 .research-page p { margin-top: .85rem; }
 .research-page .intro { color: var(--muted); font-size: 1.15rem; }
 .research-page section { border-top: 1px solid var(--line); margin-top: 2.4rem; padding-top: 1.6rem; }
@@ -216,6 +218,7 @@ figure img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; 
   background: var(--white);
 }
 .background-grid h3 { margin-top: 1rem; }
+.background-page .background-grid article { padding: 0; border: 0; border-radius: 0; background: transparent; }
 .background-grid p { margin-top: .45rem; color: var(--muted); }
 .background-grid figure img { aspect-ratio: 16 / 9; }
 .scenario-grid img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: .6rem; background: var(--tint); }
@@ -330,6 +333,8 @@ figure img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; 
 
 @media (max-width: 600px) {
   .home-page, .background-page { --header-height: 6.1rem; }
+  :root { --header-height: 6.1rem; }
+  .hero h1 { font-size: clamp(2rem, 8.5vw, 2.65rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -387,6 +392,27 @@ figure img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; 
   .scenario-grid article img { grid-row: span 2; align-self: center; }
   .scenario-grid article h3 { margin-top: 0; }
   .scenario-grid article p { font-size: .9rem; }
+}
+
+.background-page .background-grid { gap: 2rem; margin-top: 1.5rem; }
+.background-page .interpretation-slide { padding-block: var(--section-space); }
+.background-page .vehicle-grid img { height: clamp(10rem, 26svh, 15rem); max-height: none; object-fit: cover; }
+.background-page .scenario-grid img { width: 100%; max-height: 32svh; object-fit: contain; object-position: left center; background: transparent; }
+.background-page .supervision-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: start; margin-block: 1.5rem; }
+.background-page .supervision-copy p:first-child { margin-top: 0; }
+.background-page .crash-photo { width: 100%; margin: 0; }
+.background-page .source-list { gap: .4rem 2rem; padding-left: 1.1rem; font-size: .8rem; }
+.background-page .supervision-layout + h3 { font-size: .9rem; }
+@media (max-width: 800px) {
+  .background-page .scenario-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .background-page .supervision-layout { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media (max-width: 600px) {
+  .background-page .background-grid { gap: 1.75rem; }
+  .background-page .vehicle-grid img { height: auto; aspect-ratio: 16 / 9; }
+  .background-page .scenario-grid { grid-template-columns: 1fr; }
+  .background-page .scenario-grid article { padding: 0; }
+  .background-page .scenario-grid img { width: 100%; max-height: none; }
 }
 
 .slide-grid ul { padding-left: 1.15rem; margin: .65rem 0 0; color: var(--muted); font-size: .94rem; }
